@@ -1,3 +1,4 @@
+
 package Pages;
 
 import java.time.Duration;
@@ -14,18 +15,17 @@ public class HelperClass {
 	public WebDriver driver;
 
 	public HelperClass(WebDriver baseclassdriver) {
-		this.driver=baseclassdriver;
+		this.driver = baseclassdriver;
 	}
-	
-	public  WebElement waitForEle(WebElement temp) {
-		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
+
+	public WebElement waitForEle(WebElement temp) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		return wait.until(ExpectedConditions.visibilityOf(temp));
-		
+
 	}
-	
-	public WebElement waitForEleBy(By temp)
-	{
-		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
+
+	public WebElement waitForEleBy(By temp) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		return wait.until(ExpectedConditions.visibilityOfElementLocated(temp));
 	}
 

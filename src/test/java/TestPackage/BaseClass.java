@@ -26,6 +26,9 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.DataProvider;
 
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentReporter;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.google.common.io.Files;
 
 import Pages.CheckoutJourney;
@@ -125,6 +128,7 @@ public class BaseClass
 			XSSFRow row=sh.getRow(i+1);
 			XSSFCell cell=row.getCell(0);
 			String veg=cell.getStringCellValue();
+			
 			vegList=vegList+veg+",";
 			
 		}
@@ -176,17 +180,24 @@ public class BaseClass
 		return obj;
 	}
 	
-	public void screenshot(WebDriver driverlisten,String testname) throws Exception 
+	public File screenshot(WebDriver driverlisten,String testname) throws Exception 
 	{
 		 String date = new SimpleDateFormat("dd-MM-yyyy_HH-mm-ss").format(new Date());
 		TakesScreenshot tc=(TakesScreenshot)driver;
 		File src=tc.getScreenshotAs(OutputType.FILE);
 		File dest=new File("./Screenshot/"+testname+""+date+".png");
 		Files.copy(src, dest);
+		return dest;
 		
 	}
 	
-	
+	public ExtentReports extentReportObj() {
+		ExtentSparkReporter reporter=new ExtentSparkReporter("./Report/testreport.html");
+		ExtentReports extentreport=new ExtentReports();
+		extentreport.attachReporter(reporter);
+		return extentreport;
+		
+	}
 	
 	@AfterTest
 	public void terminate() {

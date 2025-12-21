@@ -16,10 +16,10 @@ public class DashboardGreencart extends HelperClass {
 
 	public WebDriver driver;
 	@FindBy(xpath="//input[@type='search']")WebElement search;
-	@FindBy(xpath="//button[contains(text(),'ADD TO CART')]")WebElement addtocart;
+	//@FindBy(xpath="//button[contains(text(),'ADD TO CART')]")WebElement addtocart;
 	
 	//using wait
-	//By addtocart=By.xpath("//button[contains(text(),'ADD TO CART')]");
+	By addtocart=By.xpath("//button[contains(text(),'ADD TO CART')]");
 	
 	public DashboardGreencart(WebDriver baseclassdriver) {
 		super(baseclassdriver);
@@ -29,10 +29,12 @@ public class DashboardGreencart extends HelperClass {
 
 
 	public void addToCart(String veg) throws Exception {
-      // waitForEle(search);
+
 		waitForEle(search).sendKeys(veg);
-	waitForEle(addtocart).click();
-        search.clear();
+		Thread.sleep(1000);
+		waitForEleBy(addtocart).click();
+
+		search.clear();
 
 	}
 }
