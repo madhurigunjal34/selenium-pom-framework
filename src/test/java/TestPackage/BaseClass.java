@@ -52,7 +52,9 @@ public class BaseClass
 		FileInputStream fis = new FileInputStream("./Data/configuration.properties");
 		Properties p = new Properties();
 		p.load(fis);
-		String browser = p.getProperty("browser");
+		//String browser = p.getProperty("browser");
+		String browser = System.getProperty("browser") != null ? System.getProperty("browser")
+				: p.getProperty("browser");	
 		String env = p.getProperty("env");
 		
 		if(browser.equalsIgnoreCase("chrome")) 
